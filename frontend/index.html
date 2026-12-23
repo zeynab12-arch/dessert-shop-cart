@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desserts | Product list with cart</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <main>
+      <h1>Desserts</h1>
+      <ul class="products" id="products"></ul>
+    </main>
+
+    <aside class="cart">
+      <h2 aria-live="polite">Your Cart (<span id="count">0</span>)</h2>
+      <div class="empty" id="empty">
+        <img src="assets/images/illustration-empty-cart.svg" alt="">
+        <p>Your added items will appear here</p>
+      </div>
+      <div id="filled" hidden>
+        <ul id="cart-list"></ul>
+        <p class="total">Order Total <strong id="total"></strong></p>
+        <p class="carbon">
+          <img src="assets/images/icon-carbon-neutral.svg" alt="">
+          <span>This is a <b>carbon-neutral</b> delivery</span>
+        </p>
+        <button type="button" class="primary" id="confirm">Confirm Order</button>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="modal" aria-labelledby="modal-title">
+    <img src="assets/images/icon-order-confirmed.svg" alt="">
+    <h2 id="modal-title">Order Confirmed</h2>
+    <p class="muted">We hope you enjoy your food!</p>
+    <div class="summary">
+      <ul id="summary-list"></ul>
+      <p class="total">Order Total <strong id="summary-total"></strong></p>
+    </div>
+    <button type="button" class="primary" id="restart">Start New Order</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

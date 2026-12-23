@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("assets/fonts/RedHatText-VariableFont_wght.ttf");
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  --red: hsl(14 86% 42%);
+  --red-dark: hsl(14 86% 30%);
+  --rose-50: hsl(20 50% 98%);
+  --rose-100: hsl(13 31% 94%);
+  --rose-300: hsl(14 25% 72%);
+  --rose-400: hsl(7 20% 60%);
+  --rose-500: hsl(12 20% 44%);
+  --rose-900: hsl(14 65% 9%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { font-family: "Red Hat Text", sans-serif; background: var(--rose-50); color: var(--rose-900); padding: 24px; }
+ul { list-style: none; }
+button { font: inherit; cursor: pointer; color: inherit; }
+button:focus-visible { outline: 3px solid var(--rose-900); outline-offset: 2px; }
+h1 { font-size: 2.5rem; margin-bottom: 32px; }
+
+.layout { display: grid; gap: 32px; max-width: 1216px; margin: 0 auto; align-items: start; }
+.products { display: grid; gap: 24px; }
+
+.media { position: relative; margin-bottom: 38px; }
+.media picture img { display: block; width: 100%; border-radius: 8px; border: 2px solid transparent; }
+.selected .media picture img { border-color: var(--red); }
+.control { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); width: 160px; height: 44px; border-radius: 99px; }
+.add { display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; border: 1px solid var(--rose-400); font-size: .875rem; font-weight: 600; }
+.add:hover { border-color: var(--red); color: var(--red); }
+.stepper { display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: var(--red); color: #fff; font-size: .875rem; font-weight: 600; }
+.stepper button { width: 20px; height: 20px; display: grid; place-items: center; background: none; border: 1px solid #fff; border-radius: 50%; }
+.stepper button:hover { background: #fff; }
+.stepper button:hover img { filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(2000%) hue-rotate(2deg); }
+.stepper button:focus-visible { outline-color: #fff; }
+.category { font-size: .875rem; color: var(--rose-500); }
+.name { font-size: 1rem; font-weight: 600; margin: 4px 0; }
+.price { color: var(--red); font-weight: 600; }
+
+.cart { background: #fff; border-radius: 12px; padding: 24px; }
+.cart h2 { color: var(--red); font-size: 1.5rem; margin-bottom: 24px; }
+.empty { text-align: center; color: var(--rose-500); font-size: .875rem; font-weight: 600; }
+.empty img { margin: 0 auto 16px; display: block; }
+
+.line { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rose-100); font-size: .875rem; }
+.line:first-child { padding-top: 0; }
+.info { flex: 1; min-width: 0; }
+.info h3 { font-size: .875rem; font-weight: 600; margin-bottom: 8px; }
+.qty { color: var(--red); font-weight: 600; margin-right: 12px; }
+.unit { color: var(--rose-500); margin-right: 8px; }
+.sum { font-weight: 600; }
+.remove { width: 20px; height: 20px; display: grid; place-items: center; background: none; border: 1px solid var(--rose-400); border-radius: 50%; }
+.remove:hover { border-color: var(--rose-900); }
+.remove:hover img { filter: brightness(0); }
+.thumb { width: 48px; height: 48px; border-radius: 4px; }
+
+.total { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; font-size: .875rem; }
+.total strong { font-size: 1.5rem; }
+.carbon { display: flex; justify-content: center; gap: 8px; background: var(--rose-50); border-radius: 8px; padding: 16px; margin: 24px 0; font-size: .875rem; }
+.primary { width: 100%; padding: 16px; border: 0; border-radius: 99px; background: var(--red); color: #fff; font-weight: 600; }
+.primary:hover { background: var(--red-dark); }
+
+dialog { width: min(592px, 100%); max-width: 100%; max-height: 90dvh; margin: auto; padding: 40px; border: 0; border-radius: 12px; color: inherit; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog h2 { font-size: 2.5rem; line-height: 1.2; margin: 24px 0 8px; }
+.muted { color: var(--rose-500); }
+.summary { background: var(--rose-50); border-radius: 8px; padding: 24px; margin: 32px 0; }
+
+@media (min-width: 600px) { .products { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) {
+  body { padding: 88px 40px; }
+  .layout { grid-template-columns: minmax(0, 1fr) 384px; }
+}
+@media (max-width: 599px) {
+  dialog { margin: auto 0 0; padding: 40px 24px 24px; border-radius: 12px 12px 0 0; }
+}
